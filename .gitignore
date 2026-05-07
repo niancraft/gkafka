@@ -1,0 +1,14 @@
+.idea/.gitignore
+log/
+.idea/
+.vscode/
+*.log
+go.sum
+*.exe
+gkafka
+*.docx
+*.doc
+*.py
+docs/
+
+config.yaml
