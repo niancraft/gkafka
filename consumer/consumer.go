@@ -42,7 +42,7 @@ func New(options Options, handler gkafka.Handler) (*GroupConsumer, error) {
 	cfg.Consumer.Group.Rebalance.GroupStrategies = []sarama.BalanceStrategy{options.RebalanceStrategy}
 	cfg.Consumer.Group.Session.Timeout = options.SessionTimeout
 	cfg.Consumer.Group.Heartbeat.Interval = options.HeartbeatInterval
-	cfg.Consumer.Offsets.Initial = options.InitialOffset
+	cfg.Consumer.Offsets.Initial = sarama.OffsetNewest
 	cfg.Consumer.Return.Errors = true
 
 	group, err := sarama.NewConsumerGroup(options.Brokers, options.GroupID, cfg)
