@@ -19,6 +19,7 @@ type Options struct {
 	HeartbeatInterval time.Duration
 	MaxRetryAttempts  int
 	RetryBackoff      time.Duration
+	NetDialTimeout    time.Duration
 	Logger            gkafka.Logger
 	OnProcessingError func(*gkafka.Message, error)
 }
@@ -44,6 +45,9 @@ func (o *Options) normalize() {
 	}
 	if o.RetryBackoff < 0 {
 		o.RetryBackoff = 0
+	}
+	if o.NetDialTimeout <= 0 {
+		o.NetDialTimeout = 3 * time.Second
 	}
 	if o.Logger == nil {
 		o.Logger = noopLoggerAdapter{}

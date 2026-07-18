@@ -37,6 +37,7 @@ func New(options Options, handler gkafka.Handler) (*GroupConsumer, error) {
 	options.normalize()
 
 	cfg := sarama.NewConfig()
+	cfg.Net.DialTimeout = options.NetDialTimeout
 	cfg.Version = options.Version
 	cfg.ClientID = options.ClientID
 	cfg.Consumer.Group.Rebalance.GroupStrategies = []sarama.BalanceStrategy{options.RebalanceStrategy}
